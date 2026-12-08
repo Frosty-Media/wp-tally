@@ -11,6 +11,7 @@
  * Requires PHP: 8.4
  * Plugin URI: https://github.com/Frosty-Media/wp-tally
  * GitHub Plugin URI: https://github.com/Frosty-Media/wp-tally
+ * Update URI: https://github.com/Frosty-Media/wp-tally
  * Primary Branch: develop
  * Release Asset: true
  */
@@ -22,6 +23,8 @@ defined('ABSPATH') || exit;
 use FrostyMedia\WpTally\Stats\Lookup;
 use ReflectionMethod;
 use TheFrosty\WpUtilities\Plugin\PluginFactory;
+use TheFrosty\WpUtilities\Utils\Composer;
+use TheFrosty\WpUtilities\WpAdmin\DisablePluginAutoUpdates;
 use TheFrosty\WpUtilities\WpAdmin\DisablePluginUpdateCheck;
 use YahnisElsts\PluginUpdateChecker\v6\PucFactory;
 use function apply_filters;
@@ -41,9 +44,12 @@ const PLUGIN_FILE = __FILE__;
 $plugin = PluginFactory::create('wp-tally', __FILE__);
 $plugin->addServiceProvider(new ServiceProvider());
 $container = $plugin->getContainer();
+// Composer installs are updated by Composer, so keep WordPress from offering or auto-installing updates.
+$is_composer_install = Composer::isComposerInstall($plugin);
 
 $plugin
-    ->add(new DisablePluginUpdateCheck())
+    ->addIfCondition(DisablePluginUpdateCheck::class, $is_composer_install)
+    ->addIfCondition(DisablePluginAutoUpdates::class, $is_composer_install)
     ->addOnHook(Route\Api::class, 'after_setup_theme', args: [$container])
     ->addOnHook(Shortcodes\Tally::class, 'after_setup_theme', args: [$container])
     ->addOnHook(Stats\StatsPage::class, 'wp_loaded', admin_only: true, args: [$container])
