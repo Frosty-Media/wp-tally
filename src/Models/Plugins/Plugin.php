@@ -41,6 +41,46 @@ class Plugin extends BaseModel
 
     private string $name;
 
+    private string $slug;
+
+    private string $url;
+
+    private string $version;
+
+    private string $author;
+
+    private string $authorProfile;
+
+    private string|false $requires;
+
+    private string|false $tested;
+
+    private string|false $requiresPhp;
+
+    private array $requiresPlugins;
+
+    private float|int $rating;
+
+    private array $ratings;
+
+    private int $numRatings;
+
+    private int $supportThreads;
+
+    private int $activeInstalls;
+
+    private int $downloaded;
+
+    private string $lastUpdated;
+
+    private string $added;
+
+    private string $homepage;
+
+    private string $downloadLink;
+
+    private array $icons;
+
     public function setName(string $name): self
     {
         $this->name = $name;
@@ -51,8 +91,6 @@ class Plugin extends BaseModel
     {
         return $this->name;
     }
-
-    private string $slug;
 
     public function setSlug(string $slug): self
     {
@@ -65,8 +103,6 @@ class Plugin extends BaseModel
         return $this->slug;
     }
 
-    private string $url;
-
     public function setUrl(string $url): self
     {
         $this->url = $url;
@@ -77,8 +113,6 @@ class Plugin extends BaseModel
     {
         return $this->url;
     }
-
-    private string $version;
 
     public function setVersion(string $version): self
     {
@@ -91,8 +125,6 @@ class Plugin extends BaseModel
         return $this->version;
     }
 
-    private string $author;
-
     public function setAuthor(string $author): self
     {
         $this->author = $author;
@@ -103,8 +135,6 @@ class Plugin extends BaseModel
     {
         return $this->author;
     }
-
-    private string $authorProfile;
 
     public function setAuthorProfile(string $authorProfile): self
     {
@@ -117,8 +147,6 @@ class Plugin extends BaseModel
         return $this->authorProfile;
     }
 
-    private string|false $requires;
-
     public function setRequires(string|false $requires): self
     {
         $this->requires = $requires;
@@ -129,8 +157,6 @@ class Plugin extends BaseModel
     {
         return $this->requires;
     }
-
-    private string|false $tested;
 
     public function setTested(string|false $tested): self
     {
@@ -143,8 +169,6 @@ class Plugin extends BaseModel
         return $this->tested;
     }
 
-    private string|false $requiresPhp;
-
     public function setRequiresPhp(string|false $requiresPhp): self
     {
         $this->requiresPhp = $requiresPhp;
@@ -155,8 +179,6 @@ class Plugin extends BaseModel
     {
         return $this->requiresPhp;
     }
-
-    private array $requiresPlugins;
 
     public function setRequiresPlugins(array $requiresPlugins): self
     {
@@ -169,8 +191,6 @@ class Plugin extends BaseModel
         return $this->requiresPlugins;
     }
 
-    private float|int $rating;
-
     public function setRating(float|int $rating): self
     {
         $this->rating = $rating;
@@ -181,8 +201,6 @@ class Plugin extends BaseModel
     {
         return $this->rating;
     }
-
-    private array $ratings;
 
     public function setRatings(array $ratings): self
     {
@@ -195,8 +213,6 @@ class Plugin extends BaseModel
         return $this->ratings;
     }
 
-    private int $numRatings;
-
     public function setNumRatings(int $numRatings): self
     {
         $this->numRatings = $numRatings;
@@ -207,8 +223,6 @@ class Plugin extends BaseModel
     {
         return $this->numRatings;
     }
-
-    private int $supportThreads;
 
     public function setSupportThreads(int $supportThreads): self
     {
@@ -221,8 +235,6 @@ class Plugin extends BaseModel
         return $this->supportThreads;
     }
 
-    private int $activeInstalls;
-
     public function setActiveInstalls(int $activeInstalls): self
     {
         $this->activeInstalls = $activeInstalls;
@@ -233,8 +245,6 @@ class Plugin extends BaseModel
     {
         return $this->activeInstalls;
     }
-
-    private int $downloaded;
 
     public function setDownloaded(int $downloaded): self
     {
@@ -247,8 +257,6 @@ class Plugin extends BaseModel
         return $this->downloaded;
     }
 
-    private string $lastUpdated;
-
     public function setLastUpdated(string $lastUpdated): self
     {
         $this->lastUpdated = $lastUpdated;
@@ -259,8 +267,6 @@ class Plugin extends BaseModel
     {
         return $this->lastUpdated;
     }
-
-    private string $added;
 
     public function setAdded(string $added): self
     {
@@ -273,8 +279,6 @@ class Plugin extends BaseModel
         return $this->added;
     }
 
-    private string $homepage;
-
     public function setHomepage(string $homepage): self
     {
         $this->homepage = $homepage;
@@ -286,8 +290,6 @@ class Plugin extends BaseModel
         return $this->homepage;
     }
 
-    private string $downloadLink;
-
     public function setDownloadLink(string $downloadLink): self
     {
         $this->downloadLink = $downloadLink;
@@ -298,8 +300,6 @@ class Plugin extends BaseModel
     {
         return $this->downloadLink;
     }
-
-    private array $icons;
 
     public function setIcons(array $icons): self
     {

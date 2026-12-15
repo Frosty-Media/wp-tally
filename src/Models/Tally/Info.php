@@ -22,6 +22,12 @@ class Info extends BaseModel
 
     private string $user;
 
+    private string $profile;
+
+    private int $pluginCount;
+
+    private int $totalPluginDownloads;
+
     public function setUser(string $user): self
     {
         $this->user = $user;
@@ -32,8 +38,6 @@ class Info extends BaseModel
     {
         return $this->user;
     }
-
-    private string $profile;
 
     public function setProfile(string $profile): self
     {
@@ -46,8 +50,6 @@ class Info extends BaseModel
         return $this->profile;
     }
 
-    private int $pluginCount;
-
     public function setPluginCount(int $pluginCount): self
     {
         $this->pluginCount = $pluginCount;
@@ -58,8 +60,6 @@ class Info extends BaseModel
     {
         return $this->pluginCount;
     }
-
-    private int $totalPluginDownloads;
 
     public function setTotalPluginDownloads(int $totalPluginDownloads): self
     {

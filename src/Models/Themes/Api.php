@@ -18,6 +18,9 @@ class Api extends BaseModel
 
     private Info $info;
 
+    /** @var Theme[] $themes */
+    private array $themes = [];
+
     public function setInfo(array $info): self
     {
         $this->info = new Info($info);
@@ -28,9 +31,6 @@ class Api extends BaseModel
     {
         return $this->info;
     }
-
-    /** @var Theme[] $themes */
-    private array $themes = [];
 
     public function setThemes(array $themes): self
     {

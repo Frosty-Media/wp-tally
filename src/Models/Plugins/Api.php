@@ -18,6 +18,9 @@ class Api extends BaseModel
 
     private Info $info;
 
+    /** @var Plugin[] $plugins */
+    private array $plugins = [];
+
     public function setInfo(array $info): self
     {
         $this->info = new Info($info);
@@ -28,9 +31,6 @@ class Api extends BaseModel
     {
         return $this->info;
     }
-
-    /** @var Plugin[] $plugins */
-    private array $plugins = [];
 
     public function setPlugins(array $plugins): self
     {
