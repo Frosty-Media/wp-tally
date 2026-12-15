@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-
 namespace FrostyMedia\WpTally\Stats;
 
 use TheFrosty\WpUtilities\Plugin\AbstractContainerProvider;

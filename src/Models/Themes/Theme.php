@@ -41,6 +41,48 @@ class Theme extends BaseModel
 
     private string $name;
 
+    private string $slug;
+
+    private string $url;
+
+    private string $version;
+
+    private string $previewUrl;
+
+    private array $author;
+
+    private string $screenshotUrl;
+
+    private array $ratings;
+
+    private float|int $rating;
+
+    private int $numRatings;
+
+    private int $activeInstalls;
+
+    private int $downloaded;
+
+    private string $lastUpdated;
+
+    private string $creationTime;
+
+    private string $homepage;
+
+    private string $downloadLink;
+
+    private string|false $requires;
+
+    private string|false $requiresPhp;
+
+    private bool $isCommercial;
+
+    private string|false $externalSupportUrl;
+
+    private bool $isCommunity;
+
+    private string|false $externalRepositoryUrl;
+
     public function setName(string $name): self
     {
         $this->name = $name;
@@ -51,8 +93,6 @@ class Theme extends BaseModel
     {
         return $this->name;
     }
-
-    private string $slug;
 
     public function setSlug(string $slug): self
     {
@@ -65,8 +105,6 @@ class Theme extends BaseModel
         return $this->slug;
     }
 
-    private string $url;
-
     public function setUrl(string $url): self
     {
         $this->url = $url;
@@ -77,8 +115,6 @@ class Theme extends BaseModel
     {
         return $this->url;
     }
-
-    private string $version;
 
     public function setVersion(string $version): self
     {
@@ -91,8 +127,6 @@ class Theme extends BaseModel
         return $this->version;
     }
 
-    private string $previewUrl;
-
     public function setPreviewUrl(string $previewUrl): self
     {
         $this->previewUrl = $previewUrl;
@@ -103,8 +137,6 @@ class Theme extends BaseModel
     {
         return $this->previewUrl;
     }
-
-    private array $author;
 
     public function setAuthor(array $author): self
     {
@@ -127,8 +159,6 @@ class Theme extends BaseModel
         return $this->author;
     }
 
-    private string $screenshotUrl;
-
     public function setScreenshotUrl(string $screenshotUrl): self
     {
         $this->screenshotUrl = $screenshotUrl;
@@ -139,8 +169,6 @@ class Theme extends BaseModel
     {
         return $this->screenshotUrl;
     }
-
-    private array $ratings;
 
     public function setRatings(array $ratings): self
     {
@@ -153,8 +181,6 @@ class Theme extends BaseModel
         return $this->ratings;
     }
 
-    private float|int $rating;
-
     public function setRating(float|int $rating): self
     {
         $this->rating = $rating;
@@ -165,8 +191,6 @@ class Theme extends BaseModel
     {
         return $this->rating;
     }
-
-    private int $numRatings;
 
     public function setNumRatings(int $numRatings): self
     {
@@ -179,8 +203,6 @@ class Theme extends BaseModel
         return $this->numRatings;
     }
 
-    private int $activeInstalls;
-
     public function setActiveInstalls(int $activeInstalls): self
     {
         $this->activeInstalls = $activeInstalls;
@@ -191,8 +213,6 @@ class Theme extends BaseModel
     {
         return $this->activeInstalls;
     }
-
-    private int $downloaded;
 
     public function setDownloaded(int $downloaded): self
     {
@@ -205,8 +225,6 @@ class Theme extends BaseModel
         return $this->downloaded;
     }
 
-    private string $lastUpdated;
-
     public function setLastUpdated(string $lastUpdated): self
     {
         $this->lastUpdated = $lastUpdated;
@@ -217,8 +235,6 @@ class Theme extends BaseModel
     {
         return $this->lastUpdated;
     }
-
-    private string $creationTime;
 
     public function setCreationTime(string $creationTime): self
     {
@@ -231,8 +247,6 @@ class Theme extends BaseModel
         return $this->creationTime;
     }
 
-    private string $homepage;
-
     public function setHomepage(string $homepage): self
     {
         $this->homepage = $homepage;
@@ -243,8 +257,6 @@ class Theme extends BaseModel
     {
         return $this->homepage;
     }
-
-    private string $downloadLink;
 
     public function setDownloadLink(string $downloadLink): self
     {
@@ -257,8 +269,6 @@ class Theme extends BaseModel
         return $this->downloadLink;
     }
 
-    private string|false $requires;
-
     public function setRequires(string|false $requires): self
     {
         $this->requires = $requires;
@@ -269,8 +279,6 @@ class Theme extends BaseModel
     {
         return $this->requires;
     }
-
-    private string|false $requiresPhp;
 
     public function setRequiresPhp(string|false $requiresPhp): self
     {
@@ -283,8 +291,6 @@ class Theme extends BaseModel
         return $this->requiresPhp;
     }
 
-    private bool $isCommercial;
-
     public function setIsCommercial(bool $isCommercial): self
     {
         $this->isCommercial = $isCommercial;
@@ -295,8 +301,6 @@ class Theme extends BaseModel
     {
         return $this->isCommercial;
     }
-
-    private string|false $externalSupportUrl;
 
     public function setExternalSupportUrl(string|false $externalSupportUrl): self
     {
@@ -309,8 +313,6 @@ class Theme extends BaseModel
         return $this->externalSupportUrl;
     }
 
-    private bool $isCommunity;
-
     public function setIsCommunity(bool $isCommunity): self
     {
         $this->isCommunity = $isCommunity;
@@ -321,8 +323,6 @@ class Theme extends BaseModel
     {
         return $this->isCommunity;
     }
-
-    private string|false $externalRepositoryUrl;
 
     public function setExternalRepositoryUrl(string|false $externalRepositoryUrl): self
     {

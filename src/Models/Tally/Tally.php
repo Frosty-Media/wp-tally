@@ -21,6 +21,12 @@ class Tally extends BaseModel
 
     private Info $info;
 
+    /** @var Plugin[] $plugins */
+    private array $plugins = [];
+
+    /** @var Theme[] $themes */
+    private array $themes = [];
+
     public function setInfo(array $info): self
     {
         $this->info = new Info($info);
@@ -31,9 +37,6 @@ class Tally extends BaseModel
     {
         return $this->info;
     }
-
-    /** @var Plugin[] $plugins */
-    private array $plugins = [];
 
     public function setPlugins(array $plugins): self
     {
@@ -52,9 +55,6 @@ class Tally extends BaseModel
     {
         return $this->plugins;
     }
-
-    /** @var Theme[] $themes */
-    private array $themes = [];
 
     public function setThemes(array $themes): self
     {

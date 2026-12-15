@@ -54,7 +54,7 @@ class Table extends WP_List_Table
             'per_page' => $perPage,
         ]);
 
-        $data = array_slice($data, (($currentPage - 1) * $perPage), $perPage);
+        $data = array_slice($data, ($currentPage - 1) * $perPage, $perPage);
 
         $this->_column_headers = [$columns, $hidden, $sortable];
         $this->items = $data;

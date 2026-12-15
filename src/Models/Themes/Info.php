@@ -19,6 +19,10 @@ class Info extends BaseModel
 
     private int $page;
 
+    private int $pages;
+
+    private int $results;
+
     public function setPage(int $page): self
     {
         $this->page = $page;
@@ -30,8 +34,6 @@ class Info extends BaseModel
         return $this->page;
     }
 
-    private int $pages;
-
     public function setPages(int $pages): self
     {
         $this->pages = $pages;
@@ -42,8 +44,6 @@ class Info extends BaseModel
     {
         return $this->pages;
     }
-
-    private int $results;
 
     public function setResults(int $results): self
     {

@@ -43,6 +43,7 @@ class Api extends AbstractContainerProvider
     public const string HOOK_NAME_HTTP_REFERRER = 'frosty_media_wp_tally_http_referrer';
 
     public const string HOOK_NAME_QUERY_VAR = 'frosty_media_wp_tally_query_var';
+
     private array $data = [];
 
     /**
