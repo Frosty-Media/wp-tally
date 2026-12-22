@@ -28,7 +28,7 @@
   "require": {
     "php": "^8.4",
     "php-di/php-di": "^7.1.2",
-    "thefrosty/wp-utilities": "^4.8.1"
+    "thefrosty/wp-utilities": "^4.8.2"
   },
   "require-dev": {
     "php-stubs/wordpress-stubs": "^7.1",
