@@ -3,10 +3,10 @@
  * Plugin Name: WP Tally
  * Plugin URI: https://github.com/Frosty-Media/wp-tally
  * Description: Track your total WordPress plugin and theme downloads.
- * Version: 2.5.1
+ * Version: 2.5.2
  * Author: Austin Passy
  * Author URI: https://austin.passy.co
- * Requires at least: 6.8
+ * Requires at least: 6.9
  * Tested up to: 7.2.0
  * Requires PHP: 8.4
  * Plugin URI: https://github.com/Frosty-Media/wp-tally
