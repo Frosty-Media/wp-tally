@@ -28,8 +28,7 @@
   "require": {
     "php": "^8.4",
     "php-di/php-di": "^7.1.2",
-    "thefrosty/wp-utilities": "^4.8.1",
-    "yahnis-elsts/plugin-update-checker": "6.0"
+    "thefrosty/wp-utilities": "^4.8.1"
   },
   "require-dev": {
     "php-stubs/wordpress-stubs": "^7.1",
