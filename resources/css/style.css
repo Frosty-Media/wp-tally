@@ -27,7 +27,6 @@
     width: 90%;
     padding: 11px 0 12px 1em;
     color: #333;
-    outline: none;
 }
 
 .tally-search-form .tally-search-submit {
@@ -65,8 +64,11 @@
 
 .tally-search-results-plugins-header,
 .tally-search-results-themes-header {
+    box-sizing: border-box;
+    border: 0;
     background-color: #f8fafb;
     color: #303538;
+    font-family: inherit;
     font-weight: bold;
     font-size: 2rem;
     text-align: center;
@@ -86,11 +88,11 @@
 .tally-cache-results {
     background: #f8fafb;
     font-size: 0.8rem;
-    opacity: 50%;
+    opacity: 75%;
     transition: opacity 150ms ease-in;
 }
 .tally-cache-results:hover {
-    opacity: 90%;
+    opacity: 100%;
 }
 
 .tally-search-results-sort {

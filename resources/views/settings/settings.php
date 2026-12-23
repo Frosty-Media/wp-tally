@@ -7,31 +7,33 @@ use FrostyMedia\WpTally\Stats\Table;
 $data ??= [];
 
 ?>
-<h2>WP Tally Stats</h2>
+<div class="wrap">
+<h1>WP Tally Stats</h1>
 <?php
 $table = new Table();
 $table->prepare_items();
 $table->display();
 ?>
-<h3>User Activity</h3>
+<h2>User Activity</h2>
 <table id="activityTable" class="widefat striped fixed">
     <thead>
     <tr>
-        <th>User</th>
-        <th>View Type</th>
-        <th>IP Address</th>
-        <th>Count</th>
-        <th>Clear</th>
+        <th scope="col">User</th>
+        <th scope="col">View Type</th>
+        <th scope="col">IP Address</th>
+        <th scope="col">Count</th>
+        <th scope="col">Clear</th>
     </tr>
     </thead>
     <tbody></tbody>
 </table>
 
 <h2>Chart: Views per User (Grouped by View Type)</h2>
-<canvas id="userChart"></canvas>
+<canvas id="userChart" role="img" aria-label="Bar chart of views per user. The User Activity table lists the same numbers."></canvas>
 
 <h2>Chart: Views per IP Address (Grouped by View Type)</h2>
-<canvas id="ipChart"></canvas>
+<canvas id="ipChart" role="img" aria-label="Bar chart of views per IP address. The User Activity table lists the same numbers."></canvas>
+</div>
 
 <script>
   /**

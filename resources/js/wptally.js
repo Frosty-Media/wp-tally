@@ -1,20 +1,30 @@
-jQuery(document.body).ready(function ($) {
+document.addEventListener('DOMContentLoaded', function () {
   'use strict'
 
-  const $buttons = $('a[class^="tally-search-results-"]')
-  $buttons.on('click', function (e) {
-    e.preventDefault()
+  const tabs = Array.from(document.querySelectorAll('.tally-search-results [role="tab"]'))
 
-    $buttons.toggleClass('active')
-    const types = ['plugins', 'themes']
+  const select = function (selected) {
+    tabs.forEach(function (tab) {
+      const active = tab === selected
+      tab.classList.toggle('active', active)
+      tab.setAttribute('aria-selected', String(active))
+      tab.tabIndex = active ? 0 : -1
+      document.getElementById(tab.getAttribute('aria-controls')).style.display = active ? '' : 'none'
+    })
+  }
 
-    types.forEach((type) => {
-      let $target = $('div[class="tally-search-results-' + type + '"]')
-      if ($target.is(':visible')) {
-        $target.hide()
-      } else {
-        $target.show()
+  tabs.forEach(function (tab, index) {
+    tab.addEventListener('click', function () {
+      select(tab)
+    })
+    tab.addEventListener('keydown', function (event) {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') {
+        return
       }
-    });
+      event.preventDefault()
+      const next = tabs[(index + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]
+      select(next)
+      next.focus()
+    })
   })
 })
