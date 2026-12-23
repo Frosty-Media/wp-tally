@@ -38,7 +38,7 @@ $sort_url = static fn(string $key, string $value): string => add_query_arg([
 $search = <<<'HTML'
     <div class="tally-search-box">
     <form class="tally-search-form" method="post" action="" autocomplete="off">
-    <input class="tally-search-field" type="text" name="wpusername" placeholder="Enter your WordPress.org username" 
+    <input class="tally-search-field" type="text" name="wpusername" aria-label="WordPress.org username" placeholder="Enter your WordPress.org username" 
     value="%1$s" pattern="\w{1,30}" required data-1p-ignore>
     <input type="submit" class="tally-search-submit" value="Search">
     %2$s
@@ -88,14 +88,18 @@ if (!empty($username)) {
     $plugins = maybeGetPlugins($username, filter_var($request->query->get('force', false), FILTER_VALIDATE_BOOLEAN));
 
     $results .= '<div class="tally-search-results-wrapper">';
-    $results .= sprintf(
-        '<a class="tally-search-results-plugins-header%s">Plugins</a>',
-        $active === 'plugins' ? ' active' : ''
-    );
-    $results .= sprintf(
-        '<a class="tally-search-results-themes-header%s">Themes</a>',
-        $active === 'themes' ? ' active' : ''
-    );
+    $results .= '<div role="tablist" aria-label="Search results">';
+    foreach (['plugins' => 'Plugins', 'themes' => 'Themes'] as $type => $label) {
+        $results .= sprintf(
+            '<button type="button" role="tab" id="tally-tab-%1$s" aria-controls="tally-panel-%1$s" aria-selected="%3$s"%4$s class="tally-search-results-%1$s-header%5$s">%2$s</button>',
+            $type,
+            $label,
+            $active === $type ? 'true' : 'false',
+            $active === $type ? '' : ' tabindex="-1"',
+            $active === $type ? ' active' : ''
+        );
+    }
+    $results .= '</div>';
 
     $results .= '<div class="tally-search-results-sort">';
     $results .= '<div class="tally-search-results-sort-by">';
@@ -103,13 +107,13 @@ if (!empty($username)) {
     $results .= sprintf(
         '<a href="%s#search-results"%s>Name</a>',
         esc_url($sort_url('by', 'name')),
-        $order_by === 'name' ? ' class="active"' : ''
+        $order_by === 'name' ? ' class="active" aria-current="true"' : ''
     );
     $results .= ' / ';
     $results .= sprintf(
         '<a href="%s#search-results"%s>Downloads</a>',
         esc_url($sort_url('by', 'downloads')),
-        $order_by === 'downloaded' ? ' class="active"' : ''
+        $order_by === 'downloaded' ? ' class="active" aria-current="true"' : ''
     );
     $results .= '</div>';
     $results .= '<div class="tally-search-results-order">';
@@ -117,20 +121,20 @@ if (!empty($username)) {
     $results .= sprintf(
         '<a href="%s#search-results"%s>ASC</a>',
         esc_url($sort_url('dir', 'asc')),
-        $sort === 'asc' ? ' class="active"' : ''
+        $sort === 'asc' ? ' class="active" aria-current="true"' : ''
     );
     $results .= ' / ';
 
     $results .= sprintf(
         '<a href="%s#search-results"%s>DESC</a>',
         esc_url($sort_url('dir', 'desc')),
-        $sort === 'desc' ? ' class="active"' : ''
+        $sort === 'desc' ? ' class="active" aria-current="true"' : ''
     );
     $results .= '</div>';
     $results .= '</div>';
 
     $results .= sprintf(
-        '<div class="tally-search-results-plugins"%s>',
+        '<div class="tally-search-results-plugins" id="tally-panel-plugins" role="tabpanel" aria-labelledby="tally-tab-plugins" tabindex="0"%s>',
         $active === 'plugins' ? '' : ' style="display: none;"'
     );
 
@@ -246,7 +250,7 @@ if (!empty($username)) {
     $themes = maybeGetThemes($username, filter_var($request->query->get('force', false), FILTER_VALIDATE_BOOLEAN));
 
     $results .= sprintf(
-        '<div class="tally-search-results-themes"%s>',
+        '<div class="tally-search-results-themes" id="tally-panel-themes" role="tabpanel" aria-labelledby="tally-tab-themes" tabindex="0"%s>',
         $active === 'themes' ? '' : ' style="display: none;"'
     );
 

@@ -45,7 +45,7 @@ class Tally extends AbstractContainerProvider implements HttpFoundationRequestIn
             wp_enqueue_script(
                 'wp-tally',
                 plugins_url('resources/js/wptally.js', dirname(__DIR__)),
-                ['jquery'],
+                [],
                 (string)filemtime(plugin_dir_path(dirname(__DIR__)) . 'resources/js/wptally.js')
             );
             wp_enqueue_style(
