@@ -89,9 +89,9 @@ class StatsPage extends AbstractContainerProvider
             $request->query->has('username') &&
             $request->query->has('view')
         ) {
-            $ip = $request->get('ip');
-            $username = $request->get('username');
-            $view = $request->get('view');
+            $ip = $request->query->get('ip');
+            $username = $request->query->get('username');
+            $view = $request->query->get('view');
             $option = Lookup::getOption();
             unset($option[Lookup::USERS][$username][Lookup::USERS_VIEW][$view][$ip]);
             Lookup::updateOption($option);
@@ -102,7 +102,7 @@ class StatsPage extends AbstractContainerProvider
             ($request->query->has('_wp_tally_clear') && $request->query->get('_wp_tally_clear') === '1') &&
             $request->query->has('username')
         ) {
-            $username = $request->get('username');
+            $username = $request->query->get('username');
             $option = Lookup::getOption();
             unset($option[Lookup::USERS][$username]);
             Lookup::updateOption($option);
