@@ -26,13 +26,12 @@ use TheFrosty\WpUtilities\Plugin\PluginFactory;
 use TheFrosty\WpUtilities\Utils\Composer;
 use TheFrosty\WpUtilities\WpAdmin\DisablePluginAutoUpdates;
 use TheFrosty\WpUtilities\WpAdmin\DisablePluginUpdateCheck;
-use YahnisElsts\PluginUpdateChecker\v6\PucFactory;
+use TheFrosty\WpUtilities\WpAdmin\GitHubUpdateChecker;
 use function apply_filters;
 use function defined;
 use function delete_option;
 use function flush_rewrite_rules;
 use function is_readable;
-use function method_exists;
 use function register_activation_hook;
 use function register_deactivation_hook;
 
@@ -50,20 +49,12 @@ $is_composer_install = Composer::isComposerInstall($plugin);
 $plugin
     ->addIfCondition(DisablePluginUpdateCheck::class, $is_composer_install)
     ->addIfCondition(DisablePluginAutoUpdates::class, $is_composer_install)
+    ->add(new GitHubUpdateChecker('Frosty-Media/wp-tally'))
     ->addOnHook(Route\Api::class, 'after_setup_theme', args: [$container])
     ->addOnHook(Shortcodes\Tally::class, 'after_setup_theme', args: [$container])
     ->addOnHook(Stats\StatsPage::class, 'wp_loaded', admin_only: true, args: [$container])
     ->addOnHook(WpAdmin\DashboardWidget::class, 'load-index.php', args: [$container])
     ->initialize();
-
-$updateChecker = PucFactory::buildUpdateChecker(
-    'https://github.com/Frosty-Media/wp-tally/',
-    __FILE__,
-    $plugin->getSlug()
-);
-if (method_exists($updateChecker->getVcsApi(), 'enableReleaseAssets')) {
-    $updateChecker->getVcsApi()->enableReleaseAssets();
-}
 
 // Make sure we flush rules for our rewrite endpoint.
 register_activation_hook(__FILE__, static function (): void {
