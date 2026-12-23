@@ -8,6 +8,7 @@ use FrostyMedia\WpTally\Stats\Lookup;
 use TheFrosty\WpUtilities\Plugin\AbstractContainerProvider;
 use function _n;
 use function admin_url;
+use function esc_html;
 use function esc_url;
 use function filemtime;
 use function number_format_i18n;
@@ -35,15 +36,16 @@ class DashboardWidget extends AbstractContainerProvider
      */
     protected function glanceItems(): void
     {
-        $count = number_format_i18n(Lookup::getTotalCount());
-        $label = _n('Lookup', 'Lookups', $count, 'wp-tally');
+        $total = Lookup::getTotalCount();
+        $count = esc_html(number_format_i18n($total));
+        $label = esc_html(_n('Lookup', 'Lookups', $total, 'wp-tally'));
 
-        if ($count === '0') {
-            printf('<li class="wptally-count"><span>%1$d %2$s</span></li>', $count, $label);
+        if ($total === 0) {
+            printf('<li class="wptally-count"><span>%1$s %2$s</span></li>', $count, $label);
             return;
         }
         printf(
-            '<li class="wptally-count"><a href="%3$s">%1$d %2$s</a></li>',
+            '<li class="wptally-count"><a href="%3$s">%1$s %2$s</a></li>',
             $count,
             $label,
             esc_url(admin_url('index.php?page=tally-stats'))
@@ -63,7 +65,8 @@ class DashboardWidget extends AbstractContainerProvider
         wp_enqueue_style(
             'wp-tally',
             plugins_url('resources/css/admin.css', dirname(__DIR__)),
-            filemtime(plugin_dir_path(dirname(__DIR__)) . 'resources/css/admin.css')
+            [],
+            (string)filemtime(plugin_dir_path(dirname(__DIR__)) . 'resources/css/admin.css')
         );
     }
 }
