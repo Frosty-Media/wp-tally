@@ -111,14 +111,20 @@ class Table extends WP_List_Table
         $users = Lookup::getOption()[Lookup::USERS];
         foreach ($users as $user => $stats) {
             $data[$user] = [
-                'username' => $user,
+                'username' => esc_html((string)$user),
                 'total_count' => $stats[Lookup::TOTAL_COUNT] ?? 0,
                 'api' => 0,
                 'shortcode' => 0,
                 'clear' => sprintf(
-                    '<a href="%1$s&_wp_tally_clear=1&username=%2$s">Clear %2$s stats</a>',
-                    wp_nonce_url(add_query_arg('', ''), '_wp_tally_nonce'),
-                    $user,
+                    '<a href="%1$s">%2$s</a>',
+                    esc_url(
+                        wp_nonce_url(
+                            add_query_arg(['_wp_tally_clear' => '1', 'username' => rawurlencode((string)$user)]),
+                            '_wp_tally_nonce'
+                        )
+                    ),
+                    /* translators: %s: WordPress.org username. */
+                    esc_html(sprintf(__('Clear %s stats', 'wp-tally'), $user)),
                 ),
             ];
             foreach ($stats[Lookup::USERS_VIEW] as $view => $views) {
