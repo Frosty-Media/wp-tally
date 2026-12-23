@@ -46,12 +46,13 @@ class Tally extends AbstractContainerProvider implements HttpFoundationRequestIn
                 'wp-tally',
                 plugins_url('resources/js/wptally.js', dirname(__DIR__)),
                 ['jquery'],
-                filemtime(plugin_dir_path(dirname(__DIR__)) . 'resources/js/wptally.js')
+                (string)filemtime(plugin_dir_path(dirname(__DIR__)) . 'resources/js/wptally.js')
             );
             wp_enqueue_style(
                 'wp-tally',
                 plugins_url('resources/css/style.css', dirname(__DIR__)),
-                filemtime(plugin_dir_path(dirname(__DIR__)) . 'resources/css/style.css')
+                [],
+                (string)filemtime(plugin_dir_path(dirname(__DIR__)) . 'resources/css/style.css')
             );
 
             return $this->getView(DefaultServiceProvider::VIEW)->retrieve(

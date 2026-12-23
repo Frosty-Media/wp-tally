@@ -16,14 +16,24 @@ use function FrostyMedia\WpTally\sort;
 
 $request ??= Request::createFromGlobals();
 $post = $request->request;
+// The search form posts, but the sort links are plain GET links.
+$param = static fn(string $key): string => (string)($post->get($key) ?? $request->query->get($key, ''));
 $transients = new class {
     use TransientsTrait;
 };
 
-$username = sanitize_user((string)$post->get('wpusername', ''), true);
-$active = $post->has('active') && $post->get('active') === 'themes' ? 'themes' : 'plugins';
-$order_by = $post->has('by') && $post->get('by') === 'downloads' ? 'downloaded' : 'name';
-$sort = $post->has('dir') && $post->get('dir') === 'desc' ? 'desc' : 'asc';
+$username = sanitize_user($param('wpusername'), true);
+$active = $param('active') === 'themes' ? 'themes' : 'plugins';
+$order_by = $param('by') === 'downloads' ? 'downloaded' : 'name';
+$sort = $param('dir') === 'desc' ? 'desc' : 'asc';
+
+$sort_url = static fn(string $key, string $value): string => add_query_arg([
+    'wpusername' => rawurlencode($username),
+    'active' => $active,
+    'by' => $order_by === 'downloaded' ? 'downloads' : 'name',
+    'dir' => $sort,
+    $key => $value,
+]);
 
 $search = <<<'HTML'
     <div class="tally-search-box">
@@ -92,13 +102,13 @@ if (!empty($username)) {
     $results .= '<span class="tally-search-results-sort-title">Order By: </span>';
     $results .= sprintf(
         '<a href="%s#search-results"%s>Name</a>',
-        esc_url(add_query_arg('by', 'name')),
+        esc_url($sort_url('by', 'name')),
         $order_by === 'name' ? ' class="active"' : ''
     );
     $results .= ' / ';
     $results .= sprintf(
         '<a href="%s#search-results"%s>Downloads</a>',
-        esc_url(add_query_arg('by', 'downloads')),
+        esc_url($sort_url('by', 'downloads')),
         $order_by === 'downloaded' ? ' class="active"' : ''
     );
     $results .= '</div>';
@@ -106,15 +116,15 @@ if (!empty($username)) {
     $results .= '<span class="tally-search-results-sort-title">Sort: </span>';
     $results .= sprintf(
         '<a href="%s#search-results"%s>ASC</a>',
-        esc_url(add_query_arg('dir', 'asc')),
-        $order_by === 'asc' ? ' class="active"' : ''
+        esc_url($sort_url('dir', 'asc')),
+        $sort === 'asc' ? ' class="active"' : ''
     );
     $results .= ' / ';
 
     $results .= sprintf(
         '<a href="%s#search-results"%s>DESC</a>',
-        esc_url(add_query_arg('dir', 'desc')),
-        $order_by === 'desc' ? ' class="active"' : ''
+        esc_url($sort_url('dir', 'desc')),
+        $sort === 'desc' ? ' class="active"' : ''
     );
     $results .= '</div>';
     $results .= '</div>';

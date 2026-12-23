@@ -132,6 +132,11 @@ function maybeGetPlugins(string $username, bool $force = false): PluginsApi|WP_E
     }
 
     $plugins = get_transient(getTransientName($username));
+    // An error is cached for a minute; asking the API again on every view would defeat that.
+    if ($plugins instanceof WP_Error) {
+        return $plugins;
+    }
+
     if (!$plugins instanceof PluginsApi) {
         $plugins = plugins_api(
             'query_plugins',
@@ -185,6 +190,10 @@ function maybeGetThemes(string $username, bool $force = false): ThemesApi|WP_Err
     }
 
     $themes = get_transient(getTransientName($username, 'themes'));
+    if ($themes instanceof WP_Error) {
+        return $themes;
+    }
+
     if (!$themes instanceof ThemesApi) {
         $themes = [];
         $theme_list = themes_api(

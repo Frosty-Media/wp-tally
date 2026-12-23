@@ -7,8 +7,9 @@ namespace FrostyMedia\WpTally\Stats;
 use Symfony\Component\HttpFoundation\Request;
 use WP_List_Table;
 use function __;
+use function array_key_exists;
 use function array_slice;
-use function strcmp;
+use function strcasecmp;
 use function strtolower;
 use function usort;
 use function wp_nonce_url;
@@ -147,9 +148,12 @@ class Table extends WP_List_Table
     {
         $request = Request::createFromGlobals();
         $orderby = $request->query->get('orderby', 'username');
+        $orderby = array_key_exists($orderby, $this->get_sortable_columns()) ? $orderby : 'username';
         $order = strtolower($request->query->get('order', 'asc'));
 
-        $result = strcmp((string)$a[$orderby], (string)$b[$orderby]);
+        $result = $orderby === 'total_count' ?
+            $a[$orderby] <=> $b[$orderby] :
+            strcasecmp((string)$a[$orderby], (string)$b[$orderby]);
 
         return $order === 'asc' ? $result : -$result;
     }
