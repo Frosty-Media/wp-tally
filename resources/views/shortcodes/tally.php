@@ -20,7 +20,7 @@ $transients = new class {
     use TransientsTrait;
 };
 
-$username = $post->get('wpusername');
+$username = sanitize_user((string)$post->get('wpusername', ''), true);
 $active = $post->has('active') && $post->get('active') === 'themes' ? 'themes' : 'plugins';
 $order_by = $post->has('by') && $post->get('by') === 'downloads' ? 'downloaded' : 'name';
 $sort = $post->has('dir') && $post->get('dir') === 'desc' ? 'desc' : 'asc';
@@ -38,7 +38,7 @@ $search = <<<'HTML'
 
 printf(
     $search,
-    sanitize_user($username),
+    esc_attr($username),
     wp_nonce_field('tally-search-form', '_tally_ho', display: false)
 );
 
@@ -92,13 +92,13 @@ if (!empty($username)) {
     $results .= '<span class="tally-search-results-sort-title">Order By: </span>';
     $results .= sprintf(
         '<a href="%s#search-results"%s>Name</a>',
-        add_query_arg('by', 'name'),
+        esc_url(add_query_arg('by', 'name')),
         $order_by === 'name' ? ' class="active"' : ''
     );
     $results .= ' / ';
     $results .= sprintf(
         '<a href="%s#search-results"%s>Downloads</a>',
-        add_query_arg('by', 'downloads'),
+        esc_url(add_query_arg('by', 'downloads')),
         $order_by === 'downloaded' ? ' class="active"' : ''
     );
     $results .= '</div>';
@@ -106,14 +106,14 @@ if (!empty($username)) {
     $results .= '<span class="tally-search-results-sort-title">Sort: </span>';
     $results .= sprintf(
         '<a href="%s#search-results"%s>ASC</a>',
-        add_query_arg('dir', 'asc'),
+        esc_url(add_query_arg('dir', 'asc')),
         $order_by === 'asc' ? ' class="active"' : ''
     );
     $results .= ' / ';
 
     $results .= sprintf(
         '<a href="%s#search-results"%s>DESC</a>',
-        add_query_arg('dir', 'desc'),
+        esc_url(add_query_arg('dir', 'desc')),
         $order_by === 'desc' ? ' class="active"' : ''
     );
     $results .= '</div>';
@@ -253,7 +253,10 @@ if (!empty($username)) {
         $ratings_total = 0;
 
         if ($count === 0) {
-            $results .= '<div class="tally-search-error">No themes found for ' . $username . '.</div>';
+            $results .= sprintf(
+                '<div class="tally-search-error">No themes found for %s.</div>',
+                esc_html($username)
+            );
         } else {
             foreach ($themes as $theme) {
                 $rating = getRating($theme);

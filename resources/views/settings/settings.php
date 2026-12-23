@@ -54,7 +54,7 @@ $table->display();
    */
 
   /** @type {Data} */
-  const data = <?php echo json_encode($data, JSON_THROW_ON_ERROR) ?>
+  const data = <?php echo json_encode($data, JSON_THROW_ON_ERROR | JSON_HEX_TAG | JSON_HEX_AMP) ?>
 
   const tbody = document.querySelector('#activityTable tbody')
   const url = window.location.href
@@ -79,14 +79,22 @@ $table->display();
         viewTotal += count
 
         // Table row
-        const row = `<tr>
-        <td>${username}</td>
-        <td>${viewType}</td>
-        <td>${ip}</td>
-        <td>${count}</td>
-        <td><a href="${url}&_wpnonce=${nonce}&_wp_tally_clear_user=1&username=${username}&ip=${ip}&view=${viewType}">Clear ${ip} stats</a></td>
-      </tr>`
-        tbody.insertAdjacentHTML('beforeend', row)
+        const row = tbody.insertRow()
+        for (const text of [username, viewType, ip, count]) {
+          row.insertCell().textContent = text
+        }
+
+        const clearUrl = new URL(url)
+        clearUrl.searchParams.set('_wpnonce', nonce)
+        clearUrl.searchParams.set('_wp_tally_clear_user', '1')
+        clearUrl.searchParams.set('username', username)
+        clearUrl.searchParams.set('ip', ip)
+        clearUrl.searchParams.set('view', viewType)
+
+        const link = document.createElement('a')
+        link.href = clearUrl.toString()
+        link.textContent = `Clear ${ip} stats`
+        row.insertCell().append(link)
 
         // IP-based aggregation
         if (!ipViewMap[ip]) ipViewMap[ip] = {}
