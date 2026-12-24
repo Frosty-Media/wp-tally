@@ -19,6 +19,17 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Build and publish the zip
+        id: publish
         uses: thefrosty/wp-utilities-dev/actions/publish-plugin@main
         with:
           versioned-copy: 'true' # For Git Updater.
+
+      # Free plugin: the store's download links to the release's wp-tally.zip asset.
+      - name: Update the download on the store
+        if: github.event_name == 'release'
+        uses: thefrosty/wp-utilities-dev/actions/edd-release@main
+        with:
+          store-url: https://frosty.media
+          download-id: '248087'
+          username: ${{ secrets.EDD_STORE_USER }}
+          application-password: ${{ secrets.EDD_STORE_APPLICATION_PASSWORD }}
